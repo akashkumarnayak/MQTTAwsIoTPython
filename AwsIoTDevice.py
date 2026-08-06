@@ -1,15 +1,22 @@
 import ssl
 import time
+import random
 import paho.mqtt.client as mqtt
+import os
+
 
 BROKER_HOST = "aba2vahvzvplv-ats.iot.ap-south-1.amazonaws.com"
 BROKER_PORT = 8883
 TOPIC = "test/topic"
 CLIENT_ID = "CLSS-GATEWAY-1"
 
-CA_CERT_PATH = "/Users/akash/IoT/AWS_IoT_Client/src/main/resources/certs/AmazonRootCA1.pem"          # truststore equivalent (verifies broker)
-CLIENT_CERT_PATH = "/Users/akash/IoT/AWS_IoT_Client/src/main/resources/certs/clss-gateway-1-certificate.pem.crt"  # keystore equivalent (client identity)
-CLIENT_KEY_PATH = "/Users/akash/IoT/AWS_IoT_Client/src/main/resources/certs/clss-gateway-1-private.pem.key"
+
+CERT_DIR = os.getenv("CERT_DIR", "/certs")
+print(f"CERT_DIR: {CERT_DIR}")
+CA_CERT_PATH = f"{CERT_DIR}/AmazonRootCA1.pem"
+CLIENT_CERT_PATH = f"{CERT_DIR}/clss-gateway-1-certificate.pem.crt"
+CLIENT_KEY_PATH = f"{CERT_DIR}/clss-gateway-1-private.pem.key"
+
 CLIENT_KEY_PASSWORD = None                # set if client.key is encrypted
 
 
@@ -65,7 +72,9 @@ def main():
     #client.disconnect()
 
     while True:
-        pass
+        time.sleep(5)
+        client.publish(TOPIC, payload=random.randint(1,100), qos=1)
+
 
 
 if __name__ == "__main__":
